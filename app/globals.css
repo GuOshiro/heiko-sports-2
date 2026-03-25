@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar         { width: 4px; }
+::-webkit-scrollbar-track   { background: #080808; }
+::-webkit-scrollbar-thumb   { background: #e0151a; border-radius: 2px; }
+
+/* ── Base resets ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-brand-black text-brand-white font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(224, 21, 26, 0.3);
+    color: white;
+  }
+}
+
+/* ── Utility classes ─────────────────────────────────────── */
+@layer utilities {
+  .text-gradient-red {
+    background: linear-gradient(135deg, #e0151a, #9b0e12);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-white\/4 { background-color: rgba(255,255,255,0.04); }
+  .bg-brand-red\/8 { background-color: rgba(224,21,26,0.08); }
+  .border-brand-red\/20 { border-color: rgba(224,21,26,0.20); }
+  .border-brand-red\/30 { border-color: rgba(224,21,26,0.30); }
+  .bg-brand-red\/10 { background-color: rgba(224,21,26,0.10); }
+
+  /* Grid pattern background */
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* ── Transition duration override for cart ────────────────── */
+.duration-400 { transition-duration: 400ms; }
